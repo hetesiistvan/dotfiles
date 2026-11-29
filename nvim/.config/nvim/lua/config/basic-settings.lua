@@ -37,6 +37,13 @@ function M.setup()
     vim.keymap.set("v", "<Tab>k", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move line up (visual mode)" })
     vim.keymap.set("v", "<Tab>j", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move line down (visual mode)" })
 
+    -- search
+    vim.keymap.set("n", "<leader>s", "/<C-R><C-W><CR>N", { silent = true, desc = "Search the word under the cursor" })
+    vim.keymap.set("v", "_s", 'y/<C-R>"<CR>N', { silent = true, desc = "Search the word under the cursor" })
+    vim.keymap.set("n", "<leader>c", function()
+        vim.fn.setreg("/", "")
+    end, { silent = true, desc = "Clear search" })
+
     -- window management
     local window_command_group = vim.api.nvim_create_augroup("WindowManagement", { clear = true })
     vim.api.nvim_create_autocmd("VimResized", {

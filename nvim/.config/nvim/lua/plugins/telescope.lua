@@ -2,51 +2,12 @@ return {
     {
         "nvim-telescope/telescope.nvim",
         tag = "v0.1.9",
+        cmd = "Telescope",
         dependencies = {
             "nvim-lua/plenary.nvim",
-            "nvim-telescope/telescope-ui-select.nvim",
             { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
         },
         config = function()
-            local builtin = require("telescope.builtin")
-            vim.keymap.set("n", "<leader>fg", builtin.grep_string, { silent = true, desc = "Telescope grep text" })
-            vim.keymap.set("v", "_g", builtin.grep_string, { silent = true, desc = "Telescope grep selection" })
-            vim.keymap.set("n", "<leader>fh", builtin.help_tags, { silent = true, desc = "Telescope help tags" })
-            vim.keymap.set(
-                "n",
-                "<leader>fc",
-                builtin.current_buffer_fuzzy_find,
-                { silent = true, desc = "Telescope current buffer fuzzy find" }
-            )
-            vim.keymap.set(
-                "n",
-                "<leader>fx",
-                builtin.command_history,
-                { silent = true, desc = "Telescope command history" }
-            )
-            vim.keymap.set(
-                "n",
-                "<leader>fs",
-                builtin.search_history,
-                { silent = true, desc = "Telescope search history" }
-            )
-            vim.keymap.set(
-                "n",
-                "<leader>fu",
-                builtin.spell_suggest,
-                { silent = true, desc = "Telescope spell suggestions" }
-            )
-            vim.keymap.set(
-                "n",
-                "<leader>s",
-                "/<C-R><C-W><CR>N",
-                { silent = true, desc = "Search the word under the cursor" }
-            )
-            vim.keymap.set("v", "_s", 'y/<C-R>"<CR>N', { silent = true, desc = "Search the word under the cursor" })
-            vim.keymap.set("n", "<leader>c", function()
-                vim.fn.setreg("/", "")
-            end, { silent = true, desc = "Clear search" })
-
             require("telescope").setup({
                 pickers = {
                     find_files = {
@@ -73,16 +34,13 @@ return {
                     },
                 },
                 extensions = {
-                    ["ui-select"] = {
-                        require("telescope.themes").get_dropdown({}),
-                    },
                     fzf = {
                         override_file_sorter = true,
                         override_generic_sorter = true,
                     },
                 },
             })
-            require("telescope").load_extension("ui-select")
+            require("telescope").load_extension("fzf")
         end,
     },
 }

@@ -9,7 +9,6 @@ return {
         },
         config = function()
             local builtin = require("telescope.builtin")
-            vim.keymap.set("n", "<leader>ff", builtin.find_files, { silent = true, desc = "Telescope find files" })
             vim.keymap.set("n", "<leader>fg", builtin.grep_string, { silent = true, desc = "Telescope grep text" })
             vim.keymap.set("v", "_g", builtin.grep_string, { silent = true, desc = "Telescope grep selection" })
             vim.keymap.set("n", "<leader>fl", builtin.live_grep, { silent = true, desc = "Telescope live grep" })

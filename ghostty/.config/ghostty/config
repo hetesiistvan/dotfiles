@@ -2,6 +2,7 @@ theme = "iTerm2 Solarized Dark"
 maximize = true
 quit-after-last-window-closed = true
 auto-update = "download"
+macos-option-as-alt = true
 
 ############
 # Font

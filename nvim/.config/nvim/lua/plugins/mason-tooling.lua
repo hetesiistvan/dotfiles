@@ -8,6 +8,7 @@ return {
                 "stylua",
                 "black",
                 "prettier",
+                "tree-sitter-cli",
             },
             auto_update = false,
             run_on_start = true,

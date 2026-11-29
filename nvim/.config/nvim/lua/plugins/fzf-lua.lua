@@ -8,12 +8,16 @@ return {
         ---@diagnostic disable: missing-fields
         opts = {
             fzf_opts = { ["--layout"] = "default" },
+            fzf_colors = true,
             files = {
                 rg_opts = [[--color=never --files --hidden --no-ignore -g "!.git" -g "!node_modules" -g "!.terraform"]],
             },
             grep = {
                 rg_opts = "--hidden --no-ignore --glob=!.git/ --glob=!node_modules/ --glob=!.terraform/ "
-                    .. "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -e",
+                    .. "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 "
+                    .. "--colors=path:fg:0x83,0x94,0x96 --colors=line:fg:0x85,0x99,0x00 "
+                    .. "--colors=column:fg:0x2a,0xa1,0x98 --colors=match:fg:0xb5,0x89,0x00 "
+                    .. "--colors=match:style:bold -e",
             },
             keymap = {
                 builtin = {

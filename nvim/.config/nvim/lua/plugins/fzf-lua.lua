@@ -6,10 +6,25 @@ return {
         ---@module "fzf-lua"
         ---@type fzf-lua.Config|{}
         ---@diagnostic disable: missing-fields
-        opts = {},
+        opts = {
+            keymap = {
+                builtin = {
+                    true,
+                    ["<C-d>"] = "preview-page-down",
+                    ["<C-u>"] = "preview-page-up",
+                },
+                fzf = {
+                    true,
+                    ["ctrl-d"] = "preview-page-down",
+                    ["ctrl-u"] = "preview-page-up",
+                },
+            },
+        },
         ---@diagnostic enable: missing-fields
-        config = function()
+        config = function(_, opts)
             local fzf_lua = require("fzf-lua")
+            fzf_lua.setup(opts)
+
             vim.keymap.set("n", "<leader>ff", fzf_lua.files, { silent = true, desc = "FzF-Lua find files" })
         end,
     },

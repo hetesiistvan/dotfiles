@@ -45,6 +45,13 @@ function M.setup()
             vim.cmd("tabdo wincmd =")
         end,
     })
+
+    -- Log maintenance
+    local log = vim.fs.joinpath(vim.fn.stdpath("state"), "lsp.log")
+    local stat = vim.uv.fs_stat(log)
+    if stat and stat.size > 100 * 1024 * 1024 then
+        vim.uv.fs_unlink(log)
+    end
 end
 
 return M

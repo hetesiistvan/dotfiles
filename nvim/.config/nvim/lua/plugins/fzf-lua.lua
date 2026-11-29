@@ -7,6 +7,10 @@ return {
         ---@type fzf-lua.Config|{}
         ---@diagnostic disable: missing-fields
         opts = {
+            grep = {
+                rg_opts = "--hidden --no-ignore --glob=!.git/ --glob=!node_modules/ --glob=!.terraform/ "
+                    .. "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -e",
+            },
             keymap = {
                 builtin = {
                     true,

@@ -40,13 +40,13 @@ return {
     {
         "neovim/nvim-lspconfig",
         dependencies = {
-            "hrsh7th/cmp-nvim-lsp",
+            "saghen/blink.cmp",
         },
         config = function()
-            local cmp_capabilities = require("cmp_nvim_lsp").default_capabilities()
+            local capabilities = require("blink.cmp").get_lsp_capabilities()
 
             for _, language_server in pairs(language_servers) do
-                vim.lsp.config(language_server, { capabilities = cmp_capabilities })
+                vim.lsp.config(language_server, { capabilities = capabilities })
                 vim.lsp.enable(language_server)
             end
 

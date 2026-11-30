@@ -20,7 +20,10 @@ return {
                 ["<Up>"] = { "select_prev", "fallback" },
             },
             completion = {
-                menu = { border = "rounded" },
+                menu = {
+                    border = "rounded",
+                    draw = { treesitter = { "lsp", "copilot" } },
+                },
                 documentation = {
                     auto_show = true,
                     window = { border = "rounded" },

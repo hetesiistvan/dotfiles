@@ -111,6 +111,8 @@ alias my-cmatrix="cmatrix -b -s -u 9"
 alias tmuxs="tmuxp load homelab saas-mauth misc"
 alias gt="tmux next-window"
 alias gT="tmux previous-window"
+alias aphl="ansible-playbook -i inventories/homelab complete-setup.yml"
+alias apc="ansible-playbook -i inventories/cloud complete-setup.yml"
 
 ## Zoxide init
 eval "$(zoxide init "${SHELL_BN}")"

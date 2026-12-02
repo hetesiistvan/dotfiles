@@ -44,6 +44,9 @@ function M.setup()
         vim.fn.setreg("/", "")
     end, { silent = true, desc = "Clear search" })
 
+    -- terminal management
+    vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
+
     -- window management
     local window_command_group = vim.api.nvim_create_augroup("WindowManagement", { clear = true })
     vim.api.nvim_create_autocmd("VimResized", {

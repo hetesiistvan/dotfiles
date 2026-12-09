@@ -44,6 +44,7 @@ return {
             vim.keymap.set("v", "_g", fzf_lua.grep_visual, { silent = true, desc = "FzF-Lua grep selection" })
             vim.keymap.set("n", "<leader>fh", fzf_lua.helptags, { silent = true, desc = "FzF-Lua help tags" })
             vim.keymap.set("n", "<leader>fc", fzf_lua.blines, { silent = true, desc = "FzF-Lua current buffer lines" })
+            vim.keymap.set("n", "<leader>fb", fzf_lua.buffers, { silent = true, desc = "FzF-Lua current buffers" })
             vim.keymap.set(
                 "n",
                 "<leader>fx",

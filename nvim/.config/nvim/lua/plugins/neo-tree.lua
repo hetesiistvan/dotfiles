@@ -11,6 +11,20 @@ return {
         config = function()
             require("neo-tree").setup({
                 close_if_last_window = true,
+                window = {
+                    mappings = {
+                        ["h"] = {
+                            function(state)
+                                local node = state.tree:get_node()
+                                local parent_id = node and node:get_parent_id()
+                                if parent_id then
+                                    require("neo-tree.ui.renderer").focus_node(state, parent_id)
+                                end
+                            end,
+                            desc = "focus_parent",
+                        },
+                    },
+                },
                 filesystem = {
                     filtered_items = {
                         hide_dotfiles = false,

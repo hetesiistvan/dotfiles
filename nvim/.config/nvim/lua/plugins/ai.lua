@@ -25,13 +25,25 @@ return {
             -- Starting the TUI in the project root keeps one opencode per project.
             local opencode_cmd = "opencode"
 
+            -- Neovim's terminal mis-encodes Ctrl+Alt keys under the kitty keyboard protocol
+            -- (e.g. <C-M-d> becomes CSI 4;3u), so send the correct sequences ourselves.
+            local function send(seq)
+                return function(self)
+                    vim.api.nvim_chan_send(vim.bo[self.buf].channel, seq)
+                end
+            end
+
             local function terminal_opts()
                 return {
                     cwd = vim.fn.getcwd(),
                     win = {
                         position = "right",
-                        width = 0.3,
+                        width = 0.5,
                         enter = false,
+                        keys = {
+                            opencode_scroll_down = { "<C-M-d>", send("\27[100;7u"), mode = "t" },
+                            opencode_scroll_up = { "<C-M-u>", send("\27[117;7u"), mode = "t" },
+                        },
                     },
                 }
             end

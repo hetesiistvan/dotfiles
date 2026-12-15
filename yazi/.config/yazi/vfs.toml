@@ -1,0 +1,4 @@
+[sftp.atlantis]
+host = "10.12.12.213"
+user = "kishete"
+port = 8213

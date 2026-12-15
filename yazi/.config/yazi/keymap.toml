@@ -1,0 +1,4 @@
+[[mgr.prepend_keymap]]
+on = [ "g", "a" ]
+run = "cd sftp://atlantis"
+desc = "Go to atlantis SFTP server"

@@ -1,0 +1,4 @@
+[mgr]
+# Show the created-at (birth) time next to every file
+linemode = "btime"
+show_hidden = true

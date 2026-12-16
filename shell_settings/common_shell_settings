@@ -15,12 +15,30 @@ export EDITOR
 VISUAL="nvim"
 export VISUAL
 
+# Deciding where to put the executable files
+HOME_BASE_DIR="$(realpath "${HOME}")"
+if [[ -d "/home-x/${USER}" ]]; then
+    HOME_BASE_DIR="$(realpath "/home-x/${USER}")"
+fi
+HOME_TMP_DIR="${HOME_BASE_DIR}/tmp"
+# Drop the cache directory once it is older than a day, so the cached files get regenerated
+if [[ -d "${HOME_TMP_DIR}" ]]; then
+    find "${HOME_TMP_DIR}" -maxdepth 0 -type d -mtime +0 -exec rm -rf {} +
+fi
+mkdir -p "${HOME_TMP_DIR}"
+
 ## Brew configuration
 if [[ "$(uname)" == "Darwin" ]]; then
-    if [[ -f /opt/homebrew/bin/brew ]]; then
-	    eval "$(/opt/homebrew/bin/brew shellenv)"
-	elif [[ -f /usr/local/bin/brew ]]; then
-	    eval "$(/usr/local/bin/brew shellenv)"
+    if [[ -f "/opt/homebrew/bin/brew" ]]; then
+        brew_bin_path="/opt/homebrew/bin/brew"
+    elif [[ -f "/usr/local/bin/brew" ]]; then
+        brew_bin_path="/usr/local/bin/brew"
+    fi
+    if [[ -n "${brew_bin_path}" ]]; then
+        if [[ ! -f "${HOME_TMP_DIR}/.brew_shellenv" ]]; then
+            "${brew_bin_path}" shellenv > "${HOME_TMP_DIR}/.brew_shellenv"
+        fi
+        source "${HOME_TMP_DIR}/.brew_shellenv"
     fi
 fi
 
@@ -30,8 +48,6 @@ if [[ -d "${SDKMAN_BASE_DIR}" ]]; then
     SDKMAN_DIR="${SDKMAN_BASE_DIR}"
     export SDKMAN_DIR
 
-    [[ -s "${SDKMAN_DIR}/bin/sdkman-init.sh" ]] && source "${SDKMAN_DIR}/bin/sdkman-init.sh"
-
     JAVA_HOME="${SDKMAN_DIR}/candidates/java/current"
     export JAVA_HOME
 
@@ -39,12 +55,17 @@ if [[ -d "${SDKMAN_BASE_DIR}" ]]; then
     export PATH
 fi
 
+sdk() {
+    if [[ -n "${SDKMAN_DIR:-}" ]]; then
+        unset -f sdk
+        [[ -s "${SDKMAN_DIR}/bin/sdkman-init.sh" ]] && source "${SDKMAN_DIR}/bin/sdkman-init.sh"
+        sdk "$@"
+    fi
+}
+
 ## Node / Npm settings
-NVM_DIR="$(realpath "${HOME}/.nvm")"
-if [[ -d "${NVM_DIR}" ]]; then
-    export NVM_DIR
-    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+if command -v fnm >/dev/null 2>&1; then
+    eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell "${SHELL_BN}")"
 fi
 
 ## GPG related configuration
@@ -77,8 +98,9 @@ extend_path() {
         export PATH
     fi
 }
-extend_path "${HOME}/version-lock" "first"
-for path_element_list_item in "${HOME}/bin" "${HOME}/go/bin" "${HOME}/.krew/bin"; do
+
+extend_path "${HOME_BASE_DIR}/version-lock" "first"
+for path_element_list_item in "${HOME_BASE_DIR}/bin" "${HOME_BASE_DIR}/go/bin" "${HOME_BASE_DIR}/.krew/bin"; do
     extend_path "${path_element_list_item}"
 done
 
@@ -121,7 +143,12 @@ eval "$(zoxide init "${SHELL_BN}")"
 eval "$(starship init "${SHELL_BN}")"
 
 ## Thefuck settings
-eval $(thefuck --alias)
+if [[ -n "$(command -v thefuck)" ]]; then
+    if [[ ! -f "${HOME_TMP_DIR}/.thefuck_alias" ]]; then
+        thefuck --alias > "${HOME_TMP_DIR}/.thefuck_alias"
+    fi
+    source "${HOME_TMP_DIR}/.thefuck_alias"
+fi
 
 ## Terminal related settings
 TERM="screen-256color"

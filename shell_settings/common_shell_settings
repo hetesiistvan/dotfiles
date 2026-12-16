@@ -1,6 +1,13 @@
 # This file contains useful shell customisations. It needs to be surced in .bashrc or in .zshrc
 
-SHELL_BN="$(basename "${SHELL}")"
+# Detect the running shell; $SHELL only holds the login shell
+if [[ -n "${ZSH_VERSION:-}" ]]; then
+    SHELL_BN="zsh"
+elif [[ -n "${BASH_VERSION:-}" ]]; then
+    SHELL_BN="bash"
+else
+    SHELL_BN="$(basename "${SHELL}")"
+fi
 
 ## VI mode
 if [[ "${SHELL_BN}" == "bash" ]]; then
@@ -137,17 +144,27 @@ alias aphl="ansible-playbook -i inventories/homelab complete-setup.yml"
 alias apc="ansible-playbook -i inventories/cloud complete-setup.yml"
 
 ## Zoxide init
-eval "$(zoxide init "${SHELL_BN}")"
+if command -v zoxide >/dev/null 2>&1; then
+    if [[ ! -f "${HOME_TMP_DIR}/.zoxide_init_${SHELL_BN}" ]]; then
+        zoxide init "${SHELL_BN}" > "${HOME_TMP_DIR}/.zoxide_init_${SHELL_BN}"
+    fi
+    source "${HOME_TMP_DIR}/.zoxide_init_${SHELL_BN}"
+fi
 
 ## Starship configuration
-eval "$(starship init "${SHELL_BN}")"
+if command -v starship >/dev/null 2>&1; then
+    if [[ ! -f "${HOME_TMP_DIR}/.starship_init_${SHELL_BN}" ]]; then
+        starship init "${SHELL_BN}" > "${HOME_TMP_DIR}/.starship_init_${SHELL_BN}"
+    fi
+    source "${HOME_TMP_DIR}/.starship_init_${SHELL_BN}"
+fi
 
 ## Thefuck settings
 if [[ -n "$(command -v thefuck)" ]]; then
-    if [[ ! -f "${HOME_TMP_DIR}/.thefuck_alias" ]]; then
-        thefuck --alias > "${HOME_TMP_DIR}/.thefuck_alias"
+    if [[ ! -f "${HOME_TMP_DIR}/.thefuck_alias_${SHELL_BN}" ]]; then
+        thefuck --alias > "${HOME_TMP_DIR}/.thefuck_alias_${SHELL_BN}"
     fi
-    source "${HOME_TMP_DIR}/.thefuck_alias"
+    source "${HOME_TMP_DIR}/.thefuck_alias_${SHELL_BN}"
 fi
 
 ## Terminal related settings
@@ -161,7 +178,9 @@ if [[ "${SHELL_BN}" == "zsh" ]]; then
     if [[ -d "${docker_completion_path}" ]]; then
         fpath=(${docker_completion_path} $fpath)
     fi
-    fpath=($(brew --prefix)/share/zsh/site-functions $fpath)
+    if command -v brew >/dev/null 2>&1; then
+        fpath=($(brew --prefix)/share/zsh/site-functions $fpath)
+    fi
     autoload -Uz compinit
     compinit
 

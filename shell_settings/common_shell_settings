@@ -35,18 +35,18 @@ fi
 mkdir -p "${HOME_TMP_DIR}"
 
 ## Brew configuration
-if [[ "$(uname)" == "Darwin" ]]; then
-    if [[ -f "/opt/homebrew/bin/brew" ]]; then
-        brew_bin_path="/opt/homebrew/bin/brew"
-    elif [[ -f "/usr/local/bin/brew" ]]; then
-        brew_bin_path="/usr/local/bin/brew"
+if [[ -f "/opt/homebrew/bin/brew" ]]; then
+    brew_bin_path="/opt/homebrew/bin/brew"
+elif [[ -f "/usr/local/bin/brew" ]]; then
+    brew_bin_path="/usr/local/bin/brew"
+elif [[ -f "/home/linuxbrew/.linuxbrew/bin/brew" ]]; then
+    brew_bin_path="/home/linuxbrew/.linuxbrew/bin/brew"
+fi
+if [[ -n "${brew_bin_path}" ]]; then
+    if [[ ! -f "${HOME_TMP_DIR}/.brew_shellenv" ]]; then
+        "${brew_bin_path}" shellenv > "${HOME_TMP_DIR}/.brew_shellenv"
     fi
-    if [[ -n "${brew_bin_path}" ]]; then
-        if [[ ! -f "${HOME_TMP_DIR}/.brew_shellenv" ]]; then
-            "${brew_bin_path}" shellenv > "${HOME_TMP_DIR}/.brew_shellenv"
-        fi
-        source "${HOME_TMP_DIR}/.brew_shellenv"
-    fi
+    source "${HOME_TMP_DIR}/.brew_shellenv"
 fi
 
 ## Sourcing SDKman init script

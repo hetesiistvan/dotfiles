@@ -7,12 +7,13 @@ auto-update = "download"
 ############
 # Font
 ############
-font-family = "JetBrainsMonoNL Nerd Font Mono SemiBold"
-font-family-bold = "JetBrainsMonoNL Nerd Font Mono Bold"
-font-family-italic = "JetBrainsMonoNL Nerd Font Mono SemiBold Italic"
-font-family-bold-italic = "JetBrainsMonoNL Nerd Font Mono Bold Italic"
-
+font-family = "JetBrainsMonoNL Nerd Font Mono"
+font-style = SemiBold
+font-style-bold = Bold
+font-style-italic = "SemiBold Italic"
+font-style-bold-italic = "Bold Italic"
 font-size = 16
+font-thicken = true
 
 ############
 # Rendering

@@ -10,7 +10,7 @@
 - Sync plugins (lazy.nvim): `XDG_CONFIG_HOME="$PWD/nvim/.config" XDG_DATA_HOME=/tmp/nvim-data nvim --headless "+Lazy! sync" +qa`
 - Lua formatting (check/apply): `stylua --check nvim/.config/nvim` / `stylua nvim/.config/nvim`
 - Shell lint/format: `shellcheck shell_settings/common_shell_settings` and `shfmt -d -i 4 shell_settings/common_shell_settings`
-- Tests: none detected; validate by opening the relevant app (nvim/tmux/ghostty).
+- Tests: none detected; validate by opening the relevant app (nvim/tmux/ghostty/kitty).
 
 ## Code Style (Lua / Neovim)
 - Indent: 4 spaces; keep tables/args vertically aligned as-is.

@@ -22,6 +22,12 @@ export EDITOR
 VISUAL="nvim"
 export VISUAL
 
+## File type colors shared by eza and zsh completion (Solarized Dark via vivid)
+if command -v vivid >/dev/null 2>&1; then
+    LS_COLORS="$(vivid generate solarized-dark)"
+    export LS_COLORS
+fi
+
 # Deciding where to put the executable files
 HOME_BASE_DIR="$(realpath "${HOME}")"
 if [[ -d "/home-x/${USER}" ]]; then
@@ -197,6 +203,15 @@ if [[ "${SHELL_BN}" == "zsh" ]]; then
         git clone https://github.com/zdharma-continuum/zinit ~/.zinit/bin
     fi
     source ~/.zinit/bin/zinit.zsh
+
+    ## FZF tab completion (must load after compinit, before widget-wrapping plugins)
+    zinit light Aloxaf/fzf-tab
+    zstyle ':completion:*' menu no
+    zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+    zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+    zstyle ':completion:*:descriptions' format '[%d]'
+    zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -a -1 --color=always $realpath'
+    #zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
 
     ## Zsh syntax highlighting
     zinit light zsh-users/zsh-syntax-highlighting

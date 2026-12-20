@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "solarized"
+  },
+  "keybinds": {
+    "session.page.up": "pageup,ctrl+shift+f",
+    "session.page.down": "pagedown,ctrl+shift+b",
+    "session.message.next": "ctrl+shift+p",
+    "session.message.previous": "ctrl+shift+n",
+    "session.sidebar.toggle": "ctrl+shift+b"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": false,
+    "thinking": "hide",
+    "verbosity": "high"
+  },
+  "prompt": {
+    "image_preview": true
+  }
+}

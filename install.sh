@@ -13,7 +13,7 @@ fi
 if [ "$#" -gt 0 ]; then
     packages=("$@")
 else
-    packages=(ghostty kitty nvim starship tmux yazi shell_settings)
+    packages=(ghostty kitty nvim opencode starship tmux yazi shell_settings)
 fi
 
 for package in "${packages[@]}"; do

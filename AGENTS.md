@@ -11,6 +11,7 @@
 - Lua formatting (check/apply): `stylua --check nvim/.config/nvim` / `stylua nvim/.config/nvim`
 - Shell lint/format: `shellcheck shell_settings/common_shell_settings` and `shfmt -d -i 4 shell_settings/common_shell_settings`
 - opencode: only `opencode.json`, `tui.json`, `cli.json` are tracked (`opencode/.config/opencode/`); never commit `service.json` (contains a password) or herdr-managed plugin files. Validate by starting `opencode` and checking theme/keybinds.
+- Install: `./install.sh [package...]`; without arguments it reads the machine-local, git-ignored `packages` file (one package per line, see `packages.example`), falling back to all packages.
 - Tests: none detected; validate by opening the relevant app (nvim/tmux/ghostty/kitty).
 
 ## Code Style (Lua / Neovim)

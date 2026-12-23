@@ -148,6 +148,7 @@ alias gt="tmux next-window"
 alias gT="tmux previous-window"
 alias aphl="ansible-playbook -i inventories/homelab complete-setup.yml"
 alias apc="ansible-playbook -i inventories/cloud complete-setup.yml"
+alias apdm="ansible-playbook -i inventories/all complete-setup.yml"
 
 ## Zoxide init
 if command -v zoxide >/dev/null 2>&1; then

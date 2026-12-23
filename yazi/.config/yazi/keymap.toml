@@ -2,3 +2,18 @@
 on = [ "g", "a" ]
 run = "cd sftp://atlantis"
 desc = "Go to atlantis SFTP server"
+
+[[mgr.prepend_keymap]]
+on = [ "e", "v" ]
+run = "shell --block -- video-rename.sh ."
+desc = "Run the video rename script in the current directory"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "n" ]
+run = 'cd "$NEXTCLOUD_DIR"'
+desc = "Go to NextCloud directory"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "i" ]
+run = 'cd "$IRATOK_DIR"'
+desc = "Go to Iratok directory"

@@ -17,3 +17,8 @@ desc = "Go to NextCloud directory"
 on = [ "g", "i" ]
 run = 'cd "$IRATOK_DIR"'
 desc = "Go to Iratok directory"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "e" ]
+run = 'cd /mnt/important/Emlek'
+desc = "Go to Emlek directory"

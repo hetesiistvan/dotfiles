@@ -22,3 +22,8 @@ desc = "Go to Iratok directory"
 on = [ "g", "e" ]
 run = 'cd /mnt/important/Emlek'
 desc = "Go to Emlek directory"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "p" ]
+run = 'cd /mnt/important/Photos'
+desc = "Go to Photos directory"
